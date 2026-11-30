@@ -1,4 +1,6 @@
 from django.db import models
+from datetime import date
+from django.conf import settings
 
 class Exercise(models.Model):
     MUSCLE_GROUP_CHOICES = [
@@ -15,4 +17,13 @@ class Exercise(models.Model):
     description = models.TextField(blank=True)
 
     def __str__(self):
-        return self.names
+        return self.name
+
+class Workout(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, related_name="workouts", on_delete=models.CASCADE)
+    date = models.DateField(default=date.today)
+    description = models.TextField(blank=True)
+
+    def __str__(self):
+        return f"{self.user} - {self.date}"
+    

@@ -27,3 +27,9 @@ class Workout(models.Model):
     def __str__(self):
         return f"{self.user} - {self.date}"
     
+class WorkoutExercise(models.Model):
+    workout = models.ForeignKey(Workout, related_name="entries", on_delete=models.CASCADE)
+    exercise = models.ForeignKey(Exercise, on_delete=models.PROTECT)
+
+    def __str__(self):
+        return f"{self.workout} - {self.exercise}"

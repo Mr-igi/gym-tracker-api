@@ -14,10 +14,17 @@ class ExerciseViewSet(viewsets.ModelViewSet):
     queryset = Exercise.objects.all()
     serializer_class = ExerciseSerializer
     permission_classes = [IsAdminOrReadOnly]
+    filterset_fields = ["muscle_group"]
+    search_fields = ["name"]
+    ordering = ["name"]
 
 
 class WorkoutViewSet(viewsets.ModelViewSet):
     serializer_class = WorkoutSerializer
+    filterset_fields = {"date": ["gte", "lte"]}
+    search_fields = ["description"]
+    ordering_fields = ["date"]
+    ordering = ["-date"]
 
     def get_queryset(self):
         return Workout.objects.filter(user=self.request.user).prefetch_related(

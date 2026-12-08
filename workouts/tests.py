@@ -43,6 +43,14 @@ class AuthTests(APITestCase):
         response = self.client.get("/api/workouts/")
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
+    def test_register_rejects_weak_password(self):
+        response = self.client.post(
+            "/api/auth/register/",
+            {"username": "weakuser", "email": "w@example.com", "password": "123"},
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertFalse(User.objects.filter(username="weakuser").exists())
+
 
 class WorkoutTests(BaseAPITestCase):
     def test_user_sees_only_own_workouts(self):
